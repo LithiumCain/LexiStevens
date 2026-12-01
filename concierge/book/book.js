@@ -411,6 +411,7 @@
   }
 
   function renderQuote() {
+    syncCarseatUI();
     updateAusNotice();
     const q = buildQuote();
     const totalText = q && q.ready ? P.formatMoney(q.total) : "—";
@@ -464,6 +465,24 @@
     }
   }
 
+  function tripWithin24Hours() {
+    const iso = val("date");
+    if (!iso) return false;
+    const d = P.parseISODateLocal(iso);
+    if (!d) return false;
+    const parts = String(val("time") || "00:00").split(":");
+    d.setHours(Number(parts[0]) || 0, Number(parts[1]) || 0, 0, 0);
+    return d.getTime() - Date.now() < 24 * 60 * 60 * 1000;
+  }
+
+  function syncCarseatUI() {
+    const on = !!($("carseat") && $("carseat").checked);
+    const details = $("carseat-details");
+    const soon = $("carseat-soon");
+    if (details) details.hidden = !on;
+    if (soon) soon.hidden = !(on && tripWithin24Hours());
+  }
+
   /* ---------- trip details (shared by the card and the text) ---------- */
   function tripDetails() {
     const pkg = currentPackage();
@@ -481,6 +500,9 @@
       pax: Number(val("pax") || 1) || 1,
       bags: Number(val("bags") || 0) || 0,
       pet: !!($("pet") && $("pet").checked),
+      carseat: !!($("carseat") && $("carseat").checked),
+      childWeight: ($("carseat") && $("carseat").checked) ? val("childweight") : "",
+      carseatShortNotice: !!($("carseat") && $("carseat").checked && tripWithin24Hours()),
       pay: pay ? pay.label : "",
       payTiming: pay ? pay.timing : "",
       prefs: val("prefs"),
@@ -544,6 +566,9 @@
     lines.push("Riders: " + t.pax + (t.bags ? "  Bags: " + t.bags : ""));
     if (t.student) lines.push("Riding for a student: yes");
     if (t.pet) lines.push("Pet or service dog: yes");
+    if (t.carseat) {
+      lines.push("Car seat/booster: yes" + (t.childWeight ? ", child ~" + t.childWeight : ""));
+    }
     if (t.pay) lines.push("Pay: " + t.pay);
     if (t.prefs) lines.push("Perfect ride: " + t.prefs);
     if (t.notes) lines.push("Notes: " + t.notes);
@@ -569,6 +594,7 @@
     riders: '<path d="M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm-7 10a7 7 0 0 1 14 0M17 11a3 3 0 1 0 0-6M22 21a6 6 0 0 0-4-5.6"/>',
     bags: '<rect x="5" y="7" width="14" height="13" rx="2"/><path d="M9 7V4h6v3M9 20v1M15 20v1"/>',
     pet: '<circle cx="6" cy="10" r="1.8"/><circle cx="10" cy="6" r="1.8"/><circle cx="14" cy="6" r="1.8"/><circle cx="18" cy="10" r="1.8"/><path d="M8 17c0-3 2-5 4-5s4 2 4 5c0 2-2 2.5-4 2.5S8 19 8 17Z"/>',
+    carseat: '<path d="M4 21h17"/><path d="M7 21v-7h9"/><path d="M16 14V7.5"/><path d="M16 7.5c0-2.4-2.2-4-4.6-4"/><path d="M7 14c-2.2 0-3.5 1.2-3.5 2.6"/><path d="M12.4 5.2 10 13"/><path d="M9.2 10.8h5"/>',
     pay: '<rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M7 15h4"/>',
     prefs: '<path d="M12 3l2.6 5.5 6 .8-4.4 4.2 1.1 6L12 16.6 6.7 19.5l1.1-6L3.4 9.3l6-.8Z"/>',
     notes: '<path d="M5 4h10l4 4v12H5Z"/><path d="M15 4v4h4M8 12h8M8 16h6"/>',
@@ -633,6 +659,13 @@
     if (t.bags) who += rowHtml("bags", t.bags + (t.bags === 1 ? " bag" : " bags"), "I’ll handle them");
     if (t.student) who += rowHtml("person", "Riding for a student", "");
     if (t.pet) who += rowHtml("pet", "A pet or service dog is coming", "They’re welcome");
+    if (t.carseat) {
+      const sub = [
+        t.childWeight ? "Child ~" + t.childWeight : "",
+        t.carseatShortNotice ? "Subject to availability — I’ll confirm by text" : "Complimentary, requested ahead",
+      ].filter(Boolean).join(" · ");
+      who += rowHtml("carseat", "Car seat or booster requested", sub);
+    }
     if (t.pay) who += rowHtml("pay", t.pay, t.payTiming ? "Paid " + t.payTiming : "");
     if (t.prefs) who += rowHtml("prefs", "Your perfect ride", t.prefs);
     if (t.notes) who += rowHtml("notes", "Notes", t.notes);
@@ -1264,6 +1297,7 @@
     const bags = lower.match(/\b(\d+)\s+bags?\b/);
     if (bags) result.bags = bags[1];
     if (/\bpet\b|service dog|\bdog\b/.test(lower)) result.pet = true;
+    if (/car seat|booster seat|\bbooster\b/.test(lower)) result.carseat = true;
     if (/\b10[\s-]?hour|\bten hour/.test(lower)) result.package = "10h";
     else if (/\b6[\s-]?hour|\bsix hour|night out|designated driver|\bdd\b/.test(lower)) result.package = "6h";
     if (/every weekday|weekdays|repeating|recurring|school/.test(lower)) result.recurring = true;
@@ -1300,6 +1334,7 @@
     if (parsed.pax) setVal("pax", parsed.pax);
     if (parsed.bags) setVal("bags", parsed.bags);
     if (parsed.pet && $("pet")) $("pet").checked = true;
+    if (parsed.carseat && $("carseat")) $("carseat").checked = true;
     if (parsed.stops) setVal("stops", parsed.stops);
     if (parsed.recurring) {
       const rec = document.querySelector('input[name="recurring"][value="yes"]');
@@ -1453,6 +1488,8 @@
       if (r) r.checked = true;
     }
     if (truthy(params.get("pet")) && $("pet")) $("pet").checked = true;
+    if (params.has("childweight") && params.get("childweight")) setVal("childweight", params.get("childweight"));
+    if ((truthy(params.get("carseat")) || val("childweight")) && $("carseat")) $("carseat").checked = true;
     if (truthy(params.get("ridehome")) && $("ride-home")) $("ride-home").checked = true;
     if (truthy(params.get("student")) && $("student")) $("student").value = "1";
     const pkg = params.get("package");

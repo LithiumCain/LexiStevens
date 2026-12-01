@@ -33,7 +33,7 @@
   "confirmation": "A booking is confirmed when ZLS texts back.",
   "howToBook": {
     "web": "https://lexistevens.com/concierge/book/",
-    "sms": "Text 512.534.1855 with rider name, phone, optional email, pickup, dropoff, stop requests, date and time, passengers, bags, pet or service dog if any, whether there is a return trip, whether the trip repeats, a night-out package if any (6h or 10h), preferred payment method, and the estimate.",
+    "sms": "Text 512.534.1855 with rider name, phone, optional email, pickup, dropoff, stop requests, date and time, passengers, bags, pet or service dog if any, a complimentary car seat or booster if requested, whether there is a return trip, whether the trip repeats, a night-out package if any (6h or 10h), preferred payment method, and the estimate.",
     "deepLinkParams": {
       "pickup": "Pickup address",
       "dropoff": "Dropoff address",
@@ -58,6 +58,8 @@
       "returnDropoff": "Return dropoff address (defaults to the original pickup)",
       "pay": "Preferred payment method: zelle, cashapp, venmo, applepay, taptopay, or cash",
       "pet": "1, true, or yes if a pet or service dog is coming",
+      "carseat": "1, true, or yes to request the complimentary car seat or booster (about 20-70 lb; 24 hours notice)",
+      "childweight": "Optional approximate child weight or age, used with carseat",
       "ridehome": "1, true, or yes for Just the ride home: pickup at the venue, dropoff at home",
       "student": "1, true, or yes if the ride is for a student",
       "package": "Night-out / DD package: 6h or 10h. Omit or leave empty for hourly."

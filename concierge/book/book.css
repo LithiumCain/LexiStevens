@@ -1748,3 +1748,21 @@ fieldset legend {
     transition: none;
   }
 }
+
+/* Car seat / booster request */
+.carseat-block {
+  margin: 0 0 1.25rem;
+}
+.carseat-block .check-row {
+  margin-bottom: 0.45rem;
+}
+.carseat-block > .field-hint {
+  margin: 0 0.15rem 0.65rem;
+}
+.carseat-details .field {
+  margin-bottom: 0.35rem;
+}
+.carseat-soon {
+  color: #ecd6a4;
+  margin: 0.15rem 0.15rem 0;
+}

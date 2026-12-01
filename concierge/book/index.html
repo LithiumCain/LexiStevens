@@ -352,6 +352,21 @@
             <span>Bringing a pet or service dog? They&rsquo;re welcome.</span>
           </label>
 
+          <div class="carseat-block">
+            <label class="check-row" for="carseat">
+              <input id="carseat" name="carseat" type="checkbox" value="1">
+              <span>Need a car seat or booster?</span>
+            </label>
+            <p class="field-hint" id="carseat-note">Complimentary for kids about 20&ndash;70 lb. Please request at least 24 hours ahead so I can load it. Infant seats: please bring your own.</p>
+            <div class="carseat-details" id="carseat-details" hidden>
+              <div class="field">
+                <label for="childweight">Child&rsquo;s approximate weight or age <span class="optional">(optional)</span></label>
+                <input id="childweight" name="childweight" type="text" maxlength="60" autocomplete="off" placeholder="e.g. 35 lb, age 4">
+              </div>
+              <p class="field-hint carseat-soon" id="carseat-soon" hidden>This trip is less than 24 hours away, so the seat is subject to availability and I&rsquo;ll confirm by text.</p>
+            </div>
+          </div>
+
           <fieldset class="pay-set">
             <legend>How would you like to pay?</legend>
             <p class="field-hint" id="pay-note">Nothing is charged today. Once I&rsquo;ve checked my calendar and approved your ride, I&rsquo;ll text you a Square payment link, and you&rsquo;ll have 24 hours to pay the $50 deposit that locks in your time. For the ride itself, cash is paid at pickup, and Tap to Pay, Apple Pay, Zelle, Cash App, and Venmo can be settled during the ride.</p>

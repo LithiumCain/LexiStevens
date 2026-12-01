@@ -171,6 +171,8 @@ almostEqual(published.packagesIncludeMileage, false, "pricing.json packagesInclu
 almostEqual(published.packages[0].price, 600, "pricing.json 6h");
 almostEqual(published.packages[1].price, 950, "pricing.json 10h");
 assert.ok(published.howToBook.deepLinkParams.pet, "pet param documented");
+assert.ok(published.howToBook.deepLinkParams.carseat, "carseat param documented");
+assert.ok(published.howToBook.deepLinkParams.childweight, "childweight param documented");
 assert.ok(published.howToBook.deepLinkParams.package, "package param documented");
 
 console.log("All pricing tests passed.");

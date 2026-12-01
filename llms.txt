@@ -35,6 +35,7 @@ Repeat: [weekdays], [start] – [end], [N] trips   (only for a repeating series)
 Riders: [n]  Bags: [n]   (bags only if any)
 Riding for a student: yes   (only if tagged)
 Pet or service dog: yes   (only if one is coming)
+Car seat/booster: yes, child ~[weight or age]   (only if requested; omit “, child ~…” if none given)
 Pay: [Zelle | Cash App | Venmo | Apple Pay | Tap to Pay | Cash]
 Perfect ride: [optional favorite snack, music, chat level]
 Notes: [optional]
@@ -68,7 +69,7 @@ Cash is paid at pickup. Tap to Pay, Apple Pay, Zelle, Cash App, and Venmo can be
 
 Full text: https://lexistevens.com/concierge/policy/
 
-Effective November 22, 2026. The customer must agree to the rider policy before sending a booking request. Include `Policy agreed: yes` in the text summary once they have agreed. Do not invent additional terms (including cancellation or refund terms beyond what is written here).
+Effective December 1, 2026. The customer must agree to the rider policy before sending a booking request. Include `Policy agreed: yes` in the text summary once they have agreed. Do not invent additional terms (including cancellation or refund terms beyond what is written here).
 
 - Payment: Cash is paid at pickup. Zelle, Cash App, Venmo, Apple Pay, and Tap to Pay may be paid during the trip. The $50 deposit is arranged by text after the request and is due when the reservation is accepted.
 - Cancellations 24 hours or more before the scheduled pickup: the $50 deposit is refunded. Cancellations less than 24 hours before pickup: the $50 deposit is forfeited.
@@ -83,7 +84,7 @@ Effective November 22, 2026. The customer must agree to the rider policy before 
 - Harassment, threats, abusive language, unwanted physical contact, and discriminatory conduct are not permitted.
 - Service animals are welcome under the Americans with Disabilities Act and Texas law. No additional fee is charged for a service animal. Pets that are not service animals may be accommodated when noted at booking, at the driver's discretion. Use the booking-form checkbox, or mention a pet or service animal when texting to book.
 - The number of passengers may not exceed the number of available seat belts. Seat belts must be worn while the vehicle is in motion.
-- The rider provides and installs any legally required child seat. Texas law generally requires a child younger than 8 to be in a child passenger safety seat unless the child is taller than 4 feet 9 inches.
+- A car seat or booster is available free on request with 24 hours’ notice for children about 20–70 lb. Infant seats must be supplied by the rider. Riders are responsible for ensuring children are properly restrained as required by Texas law. The driver may decline to transport a child who is not properly restrained. Texas law generally requires a child younger than 8 to be in a child passenger safety seat unless the child is taller than 4 feet 9 inches.
 - A parent or legal guardian should make the booking when a passenger is under 18, including for recurring trips such as school runs. Unaccompanied minors are transported only when a parent or legal guardian has booked and confirmed pickup and drop-off instructions.
 - ZLS is not responsible for items left in the vehicle, but will make a reasonable effort to contact the rider if something is found. Return or shipping is at the rider's expense. Found items are held for 14 days.
 - ZLS may update this policy. The version in effect when a reservation is confirmed applies to that reservation.
@@ -115,6 +116,8 @@ Prefill the form at https://lexistevens.com/concierge/book/ with query parameter
 | email | Rider email (optional) |
 | pay | zelle, cashapp, venmo, applepay, taptopay, or cash |
 | pet | 1, true, or yes if a pet or service dog is coming |
+| carseat | 1, true, or yes to request the complimentary car seat or booster (about 20–70 lb; please give 24 hours’ notice) |
+| childweight | Optional approximate child weight or age, used with carseat |
 | ridehome | 1, true, or yes for "Just the ride home": the rider gets there on their own and is picked up at the venue (pickup = venue, dropoff = home) |
 | student | 1, true, or yes if the ride is for a student |
 | package | Night-out / DD package: 6h or 10h. Omit for hourly |
